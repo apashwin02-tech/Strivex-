@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111018">
+<title>STRIVEX</title>
+<style>
+:root{--bg:#0d0c12;--panel:#17151f;--panel2:#211d2b;--line:#302a3c;--text:#f5f1fa;--muted:#aaa2b7;--purple:#a879ff;--pink:#e18bff;--green:#8ce2b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#342044 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:18px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 22px}
+.brand{font-weight:950;letter-spacing:3px;font-size:22px}.brand span{color:var(--purple)}
+.pill{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 11px;border-radius:30px;font-size:12px}
+h1{font-size:27px;line-height:1.15;margin:8px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 5px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:linear-gradient(145deg,#1b1824,#14121a);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#302044,#191523 70%);border-color:#59406d}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.stat{background:#100e16a8;border:1px solid #ffffff12;border-radius:13px;padding:11px}
+.stat b{display:block;font-size:20px}.stat small{color:var(--muted);font-size:11px}
+.progress{height:9px;background:#393044;border-radius:20px;overflow:hidden;margin:10px 0 5px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:20px;width:0}
+.btn{background:linear-gradient(100deg,#9b6bf2,#c27bff);color:#160d20;font-weight:800;padding:12px 16px;border-radius:12px}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.btn.small{padding:8px 11px;font-size:13px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#111018ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px max(8px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom))}
+.tabs button{background:none;color:var(--muted);padding:7px 10px;min-width:64px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs button.active{color:var(--pink)}.tabs strong{font-size:19px;font-weight:500}
+.screen{display:none}.screen.active{display:block}
+.exercise{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.exercise:last-child{border:0}.exercise .emoji{font-size:25px;width:38px;text-align:center}
+.exercise .info{flex:1}.exercise small{color:var(--muted)}
+.check{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.check.done{background:#173326;color:var(--green);border-color:#315f47}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px;width:100%;margin:5px 0 12px}
+label{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{color:var(--muted);text-align:center;padding:22px 8px}
+.avatar{font-size:82px;text-align:center;padding:16px}
+.notice{color:var(--muted);font-size:12px;margin-top:15px}
+.badge{display:inline-block;border:1px solid #6d518e;background:#332348;color:#e3caff;padding:4px 9px;border-radius:20px;font-size:11px}
+.history-item{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+@media(min-width:600px){.app{padding-top:28px}.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">STRI<span>VEX</span></div><div class="pill" id="rankPill">RANK F</div></header>
+<section id="home" class="screen active">
+  <p class="sub" id="greeting">Build consistency. Earn your progress.</p>
+  <div class="card hero">
+    <div class="row"><div><div class="badge">YOUR JOURNEY</div><h1 id="homeRank">Rank F</h1><div class="sub" style="margin:0" id="xpLabel">0 XP earned</div></div><div style="font-size:48px">🐺</div></div>
+    <div class="progress"><i id="xpBar"></i></div><div class="row"><small id="nextRank">0 / 100 XP to next level</small><small id="xpPercent">0%</small></div>
+    <div class="stats"><div class="stat"><b id="streak">0</b><small>DAY STREAK</small></div><div class="stat"><b id="workouts">0</b><small>WORKOUTS</small></div><div class="stat"><b id="today">0%</b><small>TODAY</small></div></div>
+  </div>
+  <div class="row"><h2>Today's focus</h2><span class="pill" id="todayDate"></span></div>
+  <div class="card"><h3>Small steps count.</h3><p class="sub">Choose a short bodyweight session and complete it at your own pace.</p><button class="btn" onclick="show('workouts')">Start a workout →</button></div>
+  <div class="card"><div class="row"><h2>Daily reminder</h2><span>✦</span></div><p style="margin:0;color:var(--pink)">Consistency beats intensity.</p></div>
+</section>
+<section id="workoutsScreen" class="screen">
+  <h1>Workouts</h1><p class="sub">No equipment needed. Choose a session that suits your day.</p>
+  <div class="card">
+    <label for="duration">SESSION LENGTH</label><select id="duration" onchange="renderWorkout()"><option value="5">5 minutes · Quick start</option><option value="10" selected>10 minutes · Standard</option><option value="15">15 minutes · Extended</option></select>
+    <label for="focus">FOCUS</label><select id="focus" onchange="renderWorkout()"><option value="Full body">Full body</option><option value="Upper body">Upper body</option><option value="Lower body">Lower body</option><option value="Mobility">Mobility</option></select>
+  </div>
+  <div class="card"><div class="row"><h2 id="sessionTitle">10-minute session</h2><span class="badge" id="sessionCount">0 exercises</span></div><div id="exerciseList"></div><div class="progress"><i id="sessionBar"></i></div><div class="row"><small id="sessionProgress">0 completed</small><button class="btn small" id="finishBtn" onclick="finishWorkout()" disabled>Complete session</button></div></div>
+  <p class="notice">Move comfortably, take breaks when needed, and stop if something hurts. Exercises are suggestions, not a competition.</p>
+</section>
+<section id="progressScreen" class="screen">
+  <h1>Your progress</h1><p class="sub">A record of showing up, not a measure of your worth.</p>
+  <div class="grid2"><div class="card"><small class="sub">TOTAL XP</small><h1 id="progressXP">0</h1></div><div class="card"><small class="sub">SESSIONS</small><h1 id="progressSessions">0</h1></div></div>
+  <div class="card"><h2>Workout history</h2><div id="history"><div class="empty">Your completed sessions will appear here.</div></div></div>
+  <div class="card"><h2>About your data</h2><p class="sub" style="margin:0">Your progress is saved in this browser on this device. Clearing browser data may erase it. This first version does not sync across devices.</p></div>
+</section>
+<section id="avatarScreen" class="screen">
+  <h1>Avatar</h1><p class="sub">Your companion evolves as you build consistency.</p>
+  <div class="card"><div class="avatar">🐺</div><h2 style="text-align:center">STRIVEX Wolf</h2><p class="sub" style="text-align:center" id="avatarStatus">Complete your first workout to unlock your avatar.</p></div>
+  <div class="card"><h2>Reward track</h2><div id="rewards"></div></div>
+  <p class="notice">Cosmetic rewards are milestones. No purchase is needed.</p>
+</section>
+</div>
+<nav class="tabs">
+<button class="active" data-screen="home" onclick="show('home')"><strong>⌂</strong>Home</button>
+<button data-screen="workoutsScreen" onclick="show('workoutsScreen')"><strong>◉</strong>Workout</button>
+<button data-screen="progressScreen" onclick="show('progressScreen')"><strong>▥</strong>Progress</button>
+<button data-screen="avatarScreen" onclick="show('avatarScreen')"><strong>♙</strong>Avatar</button>
+</nav>
+<script>
+const KEY='strivex_mvp_v1';
+const fresh=()=>({xp:0,streak:0,lastDay:'',sessions:[],todayDone:0,rewardClaimed:[]});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){data=fresh()}
+const plans={
+'Full body':[{e:'🧍',n:'March in place',d:'60 seconds'},{e:'🪑',n:'Bodyweight squats',d:'8–10 reps'},{e:'🧱',n:'Wall push-ups',d:'8–10 reps'},{e:'🐦',n:'Bird-dog',d:'6 each side'},{e:'🧘',n:'Gentle stretch',d:'60 seconds'}],
+'Upper body':[{e:'🧱',n:'Wall push-ups',d:'8–10 reps'},{e:'🙆',n:'Arm circles',d:'30 seconds'},{e:'🐦',n:'Bird-dog',d:'6 each side'},{e:'🧘',n:'Shoulder stretch',d:'30 seconds each side'}],
+'Lower body':[{e:'🚶',n:'March in place',d:'60 seconds'},{e:'🪑',n:'Bodyweight squats',d:'8–10 reps'},{e:'🦵',n:'Standing calf raises',d:'10 reps'},{e:'🧘',n:'Gentle leg stretch',d:'30 seconds each side'}],
+'Mobility':[{e:'🙆',n:'Arm circles',d:'30 seconds'},{e:'🐈',n:'Cat-cow stretch',d:'6 slow reps'},{e:'🧘',n:'Gentle hip stretch',d:'30 seconds each side'},{e:'🧍',n:'Easy march',d:'60 seconds'}]
+};
+let current=[],completed=new Set(),activeSession=false;
+function save(){localStorage.setItem(KEY,JSON.stringify(data));update()}
+function rank(){return ['F','E','D','C','B','A','S'][Math.min(6,Math.floor(data.xp/100))]}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='workoutsScreen')renderWorkout();update()}
+function update(){
+ const r=rank(),inRank=data.xp%100,percent=inRank;
+ document.getElementById('rankPill').textContent='RANK '+r;document.getElementById('homeRank').textContent='Rank '+r;
+ document.getElementById('xpLabel').textContent=data.xp+' XP earned';document.getElementById('xpBar').style.width=percent+'%';
+ document.getElementById('nextRank').textContent=(100-inRank)+' XP to next rank';document.getElementById('xpPercent').textContent=percent+'%';
+ document.getElementById('streak').textContent=data.streak;document.getElementById('workouts').textContent=data.sessions.length;
+ const todayKey=new Date().toISOString().slice(0,10),done=data.sessions.filter(s=>s.day===todayKey).length;
+ document.getElementById('today').textContent=done?'100%':'0%';document.getElementById('todayDate').textContent=new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'});
+ document.getElementById('progressXP').textContent=data.xp;document.getElementById('progressSessions').textContent=data.sessions.length;
+ document.getElementById('history').innerHTML=data.sessions.length?data.sessions.slice().reverse().map(s=>`<div class="history-item"><span>${escapeHtml(s.focus)} · ${s.duration} min<br><small style="color:var(--muted)">${s.day}</small></span><b>+${s.earned} XP</b></div>`).join(''):'<div class="empty">Your completed sessions will appear here.</div>';
+ document.getElementById('avatarStatus').textContent=data.xp>0?'Unlocked! Keep collecting XP to earn cosmetic milestones.':'Complete your first workout to unlock your avatar.';
+ document.getElementById('rewards').innerHTML=[100,200,300,500].map(n=>`<div class="history-item"><span>${n} XP milestone</span><b>${data.xp>=n?'🔓 Unlocked':'🔒 Locked'}</b></div>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderWorkout(){
+ const focus=document.getElementById('focus').value,dur=Number(document.getElementById('duration').value);
+ current=plans[focus].slice(0,dur===5?3:dur===10?4:5);completed=new Set();activeSession=true;
+ document.getElementById('sessionTitle').textContent=dur+'-minute '+focus.toLowerCase();
+ document.getElementById('sessionCount').textContent=current.length+' exercises';
+ document.getElementById('exerciseList').innerHTML=current.map((x,i)=>`<div class="exercise"><div class="emoji">${x.e}</div><div class="info"><h3>${x.n}</h3><small>${x.d}</small></div><button class="check" id="ex${i}" onclick="toggleExercise(${i})">Done</button></div>`).join('');
+ updateSession();
+}
+function toggleExercise(i){if(completed.has(i))completed.delete(i);else completed.add(i);const b=document.getElementById('ex'+i);b.classList.toggle('done',completed.has(i));b.textContent=completed.has(i)?'✓ Done':'Done';updateSession()}
+function updateSession(){let n=completed.size,total=current.length;document.getElementById('sessionProgress').textContent=n+' of '+total+' completed';document.getElementById('sessionBar').style.width=(total?n/total*100:0)+'%';document.getElementById('finishBtn').disabled=!activeSession||n===0}
+function finishWorkout(){
+ if(!completed.size||!activeSession)return;
+ const todayKey=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+ if(data.lastDay!==todayKey){data.streak=data.lastDay===yesterday?data.streak+1:1;data.lastDay=todayKey}
+ const earned=completed.size*10;
+ data.xp+=earned;data.sessions.push({day:todayKey,focus:document.getElementById('focus').value,duration:document.getElementById('duration').value,earned,completed:completed.size});
+ activeSession=false;save();document.getElementById('finishBtn').textContent='Session saved ✓';document.getElementById('finishBtn').disabled=true;
+ alert('Workout saved! You earned '+earned+' XP. Great job showing up.');
+}
+renderWorkout();update();
+</script>
+</body></html>
